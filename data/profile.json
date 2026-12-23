@@ -1,0 +1,79 @@
+{
+ "name": "Wenkun He",
+ "years": {
+  "2025": 11,
+  "2026": 107
+ },
+ "papers": [
+  {
+   "id": "u-x6o8ySG0sC",
+   "title": "Dc-ae 1.5: Accelerating diffusion model convergence with structured latent space",
+   "authors": "J Chen, D Zou, W He, J Chen, E Xie, S Han, H Cai",
+   "venue": "2025 IEEE/CVF International Conference on Computer Vision (ICCV), 1-10, 2025",
+   "year": 2025
+  },
+  {
+   "id": "u5HHmVD_uO8C",
+   "title": "Syncdiff: Synchronized motion diffusion for multi-body human-object interaction synthesis",
+   "authors": "W He, Y Liu, R Liu, L Yi",
+   "venue": "2025 IEEE/CVF International Conference on Computer Vision (ICCV), 11731-11743, 2025",
+   "year": 2025
+  },
+  {
+   "id": "9yKSN-GCB0IC",
+   "title": "Dc-videogen: Efficient video generation with deep compression video autoencoder",
+   "authors": "J Chen*, W He*, Y Gu*, Y Zhao, J Yu, J Chen, D Zou, Y Lin, Z Zhang, M Li, ...",
+   "venue": "arXiv preprint arXiv:2509.25182, 2025",
+   "year": 2025
+  },
+  {
+   "id": "qjMakFHDy7sC",
+   "title": "DC-Gen: Post-Training Diffusion Acceleration with Deeply Compressed Latent Space",
+   "authors": "W He*, Y Gu*, J Chen*, J Wu, W Ge, D Zou, Y Lin, Z Zhang, H Xi, M Li, ...",
+   "venue": "Computer Vision–ECCV 2026: 19th European Conference, Malmö, Sweden …, 2026",
+   "year": 2026
+  },
+  {
+   "id": "UeHWp8X0CEIC",
+   "title": "Physis-Lang: Self-evolving language as a physical representation for video world model",
+   "authors": "L Lu*, X Ma*, W He*, G Zhan*, Y Zhao, J Chen, M Xu, J Fan, W Ge, Y Gu, ...",
+   "venue": "arXiv preprint arXiv:2609.40358, 2026",
+   "year": 2026
+  },
+  {
+   "id": "zYLM7Y9cAGgC",
+   "title": "Fantastic ML Discoveries and Where to Find Them: Expert-Verified Evaluation of Agents at the Frontier of ML Research",
+   "authors": "B Lyu*, H Fu*, Z Li*, S Huang*, J Zhang*, F Wu*, W Cheng*, W He*, ...",
+   "venue": "arXiv preprint arXiv:2612.03329, 2026",
+   "year": 2026
+  },
+  {
+   "id": "IjCSPb-OGe4C",
+   "title": "Robota-Embed: Unified VLA Embeddings for Robot In-Context Learning and Evolution",
+   "authors": "Y Liu*, J Wang*, S Wu, W He, G Zhan, X Ma, J Chen, W Ge, H Tang, Y Gu, ...",
+   "venue": "arXiv preprint arXiv:2610.19495, 2026",
+   "year": 2026
+  },
+  {
+   "id": "W7OEmFMy1HYC",
+   "title": "Narcissus: Any-Video, Any-Robot Real-to-Sim for Sim-to-Real Agent Evolution",
+   "authors": "J Cao, W He, S Huang, H Ge, Y Liu, J Wang, Y Liu, PY Chen, Z Dong, ...",
+   "venue": "arXiv preprint arXiv:2612.26114, 2026",
+   "year": 2026
+  },
+  {
+   "id": "Y0pCki6q_DkC",
+   "title": "Robota-RSI: Toward Unified Harness Pre-Training, Consolidation, and Post-Training for Robot-Use Agents",
+   "authors": "Y Liu*, J Wang*, J Cao*, H Ge*, W He, Z Zhang, D Niu, Y Liu, B Li, Z Dong, ...",
+   "venue": "arXiv preprint arXiv:2612.13193, 2026",
+   "year": 2026
+  },
+  {
+   "id": "2osOgNQ5qMEC",
+   "title": "JetViT: Efficient High-Resolution Vision Transformer with Post-Training Attention Search",
+   "authors": "D Zou, Z Zhang, J Chen, W He, Q Peng, H Ye, Y Lu, H Yin, Y Wang, ...",
+   "venue": "arXiv preprint arXiv:2605.26636, 2026",
+   "year": 2026
+  }
+ ]
+}

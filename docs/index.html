@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wenkun He · Citations</title>
+<meta name="description" content="Daily Google Scholar citation count of Wenkun He.">
+<link rel="stylesheet" href="style.css?v=be96ca9e32">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="./">Citations</a>
+  <nav><a href="#papers">Papers</a><a href="#about">About</a></nav>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <h1 id="h-name">Wenkun He</h1>
+  <p class="sub">Daily citation count from <a id="gs-link" href="https://scholar.google.com/citations?user=gvamdKkAAAAJ">Google Scholar</a>. Updated every day.</p>
+  <div class="stats">
+    <div><b id="s-total">–</b>Citations</div>
+    <div><b id="s-h">–</b>h-index</div>
+    <div><b id="s-i10">–</b>i10-index</div>
+    <div><b id="s-d7">–</b>Last 7 days</div>
+    <div><b id="s-d30">–</b>Last 30 days</div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="eyebrow">History</div>
+  <h2>Total citations</h2>
+  <div class="chart" id="total-chart"></div>
+  <p class="cap" id="total-cap"></p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="eyebrow">By paper</div>
+  <h2>Citations per paper</h2>
+  <div class="legend" id="legend" role="group" aria-label="Papers"></div>
+  <div class="chart" id="paper-chart"></div>
+  <p class="cap">Hover or click titles to highlight. Click a line to open the paper on Google Scholar.</p>
+</div></section>
+
+<section class="band" id="papers" style="padding-top:0"><div class="wrap">
+  <div class="eyebrow">Papers</div>
+  <h2>All papers</h2>
+  <div class="tbl"><table>
+    <thead><tr><th class="l">#</th><th class="l">Title</th><th class="hide-sm">Year</th><th>Citations</th><th class="hide-sm">7 days</th><th class="hide-sm">30 days</th></tr></thead>
+    <tbody id="paper-body"></tbody>
+  </table></div>
+</div></section>
+
+<section class="band about" id="about" style="padding-top:0"><div class="wrap">
+  <div class="eyebrow">About</div>
+  <h2>How it works</h2>
+  <p>Every day the public Google Scholar profile is read and the citation counts are saved.</p>
+  <p id="about-rec"></p>
+</div></section>
+
+<footer class="foot"><div class="wrap">
+  <span>Data: Google Scholar, OpenAlex · Updated <span id="s-upd">–</span></span>
+  <a href="https://github.com/WenkunHe/scholar-citations">Source on GitHub</a>
+</div></footer>
+
+<script src="app.js?v=be96ca9e32"></script>
+<script>
+fetch('data/site.json', { cache: 'no-cache' }).then((r) => r.json()).then((d) => {
+  const $ = (id) => document.getElementById(id);
+  const plus = (n) => (n > 0 ? '+' : '') + fmt(n);
+  $('s-total').textContent = fmt(d.total); $('s-h').textContent = d.h; $('s-i10').textContent = d.i10;
+  $('s-d7').textContent = plus(d.d7); $('s-d30').textContent = plus(d.d30); $('s-upd').textContent = d.updated;
+  const domain = [d.start, d.updated];
+  const fs = d.first_snapshot, rec = d.series.filter((p) => p[0] <= fs), obs = d.series.filter((p) => p[0] >= fs);
+  const tot = [];
+  if (rec.length > 1) tot.push({ name: 'Reconstructed', points: rec, color: '#A3A9B2' });
+  tot.push({ name: 'Recorded', points: obs.length > 1 ? obs : rec.slice(-1).concat(obs), color: '#D29B1C' });
+  lineChart($('total-chart'), tot, { label: 'Total citations over time', domain, zero: true, height: 340 });
+  $('total-cap').textContent = `Gold: recorded daily since ${fs}. Gray: reconstructed from the dates of citing papers.`;
+  $('about-rec').textContent = `Scholar only shows citations per year, so the curve before ${fs} is reconstructed: for each paper, the publication dates of its citing works on OpenAlex are stretched to match the Scholar count on ${fs}. It is approximate.`;
+
+  const COLORS = ['#D29B1C', '#2A78D6', '#D1495B', '#3F9B68', '#7B5EA7', '#E07B39', '#22A7C9', '#C05299', '#23272E', '#8C6D46',
+    '#6BA539', '#4F5FD0', '#E35D6A', '#2E8A86', '#A97BD6', '#B5651D', '#5C6F2E', '#D96FA4', '#3C6E9E', '#9A3B3B'];
+  const short = (t) => { const k = t.indexOf(':'); return k > 0 && k < 40 ? t.slice(0, k) : (t.length > 34 ? t.slice(0, 32) + '…' : t); };
+  const cited = d.papers.filter((p) => p.cites > 0);
+  const series = cited.map((p, i) => ({ name: short(p.title), points: p.points, color: COLORS[i % COLORS.length], id: p.id }));
+  const box = $('paper-chart'), legend = $('legend'), pinned = new Set();
+  const url = (id) => `https://scholar.google.com/citations?view_op=view_citation&hl=en&user=${d.user}&citation_for_view=${d.user}:${id}`;
+  const btns = series.map((s, i) => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'lg'; b.title = cited[i].title; b.setAttribute('aria-pressed', 'false');
+    const sw = document.createElement('i'); sw.style.background = s.color; b.appendChild(sw);
+    const nm = document.createElement('span'); nm.className = 'lg-n'; nm.textContent = s.name; b.appendChild(nm);
+    b.addEventListener('mouseenter', () => box.highlight(i));
+    b.addEventListener('mouseleave', () => box.highlight(null));
+    b.addEventListener('click', () => { if (pinned.has(i)) pinned.delete(i); else pinned.add(i); box.pinned = new Set(pinned); box.highlight(i); });
+    return b;
+  });
+  legend.replaceChildren(...btns);
+  lineChart(box, series, { label: 'Citations per paper over time', domain, zero: true,
+    onclick: (s) => window.open(url(s.id), '_blank', 'noopener'),
+    onhighlight: (on) => btns.forEach((b, i) => { b.classList.toggle('dim', on.size > 0 && !on.has(i)); b.setAttribute('aria-pressed', pinned.has(i) ? 'true' : 'false'); }) });
+
+  const body = $('paper-body');
+  d.papers.forEach((p, i) => {
+    const tr = document.createElement('tr');
+    const td = (v, c) => { const e = document.createElement('td'); e.className = c || ''; e.textContent = v; tr.appendChild(e); return e; };
+    td(i + 1, 'l rk');
+    const t = td('', 'l ttl'); const a = document.createElement('a'); a.href = url(p.id); a.textContent = p.title; t.appendChild(a);
+    const au = document.createElement('div'); au.className = 'au'; au.textContent = [p.authors, p.venue].filter(Boolean).join(' · '); t.appendChild(au);
+    td(p.year || '', 'hide-sm lo'); td(fmt(p.cites), 'w'); td(p.d7 ? plus(p.d7) : '', 'hide-sm lo'); td(p.d30 ? plus(p.d30) : '', 'hide-sm lo');
+    body.appendChild(tr);
+  });
+});
+</script>
+</body>
+</html>
