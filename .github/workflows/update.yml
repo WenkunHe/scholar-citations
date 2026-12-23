@@ -15,7 +15,8 @@ jobs:
         with:
           python-version: '3.12'
       - name: Fetch Google Scholar
-        run: python scripts/fetch.py
+        # Scholar usually blocks GitHub runners; the daily job on the Mac (scripts/daily.sh) is the main path.
+        run: python scripts/fetch.py || echo '::notice::Google Scholar not reachable from the runner'
       - name: Build site data
         run: python scripts/build.py
       - name: Commit
