@@ -75,7 +75,7 @@ fetch('data/site.json', { cache: 'no-cache' }).then((r) => r.json()).then((d) =>
   tot.push({ name: 'Recorded', points: obs.length > 1 ? obs : rec.slice(-1).concat(obs), color: '#D29B1C' });
   lineChart($('total-chart'), tot, { label: 'Total citations over time', domain, zero: true, height: 340 });
   $('total-cap').textContent = `Gold: recorded daily since ${fs}. Gray: reconstructed from the dates of citing papers.`;
-  $('about-rec').textContent = `Scholar only shows citations per year, so the curve before ${fs} is reconstructed: for each paper, the publication dates of its citing works on OpenAlex are stretched to match the Scholar count on ${fs}. It is approximate.`;
+  $('about-rec').textContent = `Scholar only shows citations per year, so the curve before ${fs} is reconstructed: for each paper, the dates of its citing works (arXiv first version, else OpenAlex publication date) are stretched to match the Scholar count on ${fs}. It is approximate.`;
 
   const COLORS = ['#D29B1C', '#2A78D6', '#D1495B', '#3F9B68', '#7B5EA7', '#E07B39', '#22A7C9', '#C05299', '#23272E', '#8C6D46',
     '#6BA539', '#4F5FD0', '#E35D6A', '#2E8A86', '#A97BD6', '#B5651D', '#5C6F2E', '#D96FA4', '#3C6E9E', '#9A3B3B'];

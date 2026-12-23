@@ -1,7 +1,8 @@
 """One-off: rebuild day-by-day history before the first daily snapshot.
 
 Google Scholar only shows citations per year. For each paper we take the
-publication dates of its citing works from OpenAlex and stretch them to the
+publication dates of its citing works (OpenAlex, or the arXiv v1
+date when earlier) and stretch them to the
 Google Scholar count of the first snapshot (quantile mapping). Output:
 data/reconstructed.json = {paper_id: [date of 1st citation, 2nd, ...]}.
 """
@@ -15,6 +16,34 @@ def oa(url):
     return json.load(urllib.request.urlopen(url, timeout=30))
 
 
+ARX = os.path.join(ROOT, 'data', 'arxiv_dates.json')
+arx = json.load(open(ARX)) if os.path.exists(ARX) else {}
+
+
+def arxiv_date(title):
+    """First-version date on arXiv for an exact title match, else None (cached)."""
+    k = norm(title)
+    if k not in arx:
+        q = urllib.parse.quote('ti:"' + re.sub(r'["():]', ' ', title) + '"')
+        for _ in range(3):
+            try:
+                x = urllib.request.urlopen(f'http://export.arxiv.org/api/query?search_query={q}&max_results=5', timeout=30).read().decode()
+                break
+            except Exception:
+                time.sleep(10)
+        else:
+            return None
+        arx[k] = None
+        for e in re.findall(r'<entry>(.*?)</entry>', x, re.S):
+            t = re.search(r'<title>(.*?)</title>', e, re.S).group(1)
+            if norm(t) == k:
+                arx[k] = re.search(r'<published>(\d{4}-\d\d-\d\d)', e).group(1)
+                break
+        time.sleep(3)
+        json.dump(arx, open(ARX, 'w'), indent=0)
+    return arx[k]
+
+
 def main():
     prof = json.load(open(os.path.join(ROOT, 'data', 'profile.json')))
     first = json.load(open(os.path.join(ROOT, 'data', 'daily.json')))[0]
@@ -26,8 +55,11 @@ def main():
         dates = []
         if w:
             titles[p['id']] = w['display_name']
-            r = oa(f"https://api.openalex.org/works?per_page=200&select=publication_date&filter=cites:{w['id'].split('/')[-1]}")
-            dates = sorted(x['publication_date'] for x in r['results'] if x['publication_date'] <= first['date'])
+            r = oa(f"https://api.openalex.org/works?per_page=200&select=display_name,publication_date&filter=cites:{w['id'].split('/')[-1]}")
+            # proceedings get one date per volume (e.g. all of CVPR on 06-01): use the arXiv v1 date when it is earlier
+            dates = sorted(min(filter(None, [x['publication_date'], arxiv_date(x['display_name'] or '')]))
+                           for x in r['results'])
+            dates = [d for d in dates if d <= first['date']]
         if not dates:  # no dated citing works: spread over the year Scholar lists for the paper
             dates = [f"{p['year'] or first['date'][:4]}-07-01"]
         m = len(dates)
