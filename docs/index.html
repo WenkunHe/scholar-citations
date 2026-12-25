@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wenkun He · Citations</title>
 <meta name="description" content="Daily Google Scholar citation count of Wenkun He.">
-<link rel="stylesheet" href="style.css?v=be96ca9e32">
+<link rel="stylesheet" href="style.css?v=6ab41f7b12">
 </head>
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="./">Citations</a>
-  <nav><a href="#papers">Papers</a><a href="#about">About</a></nav>
+  <nav><a href="#monthly">Monthly</a><a href="#papers">Papers</a><a href="#about">About</a></nav>
 </div></header>
 
 <section class="hero"><div class="wrap">
@@ -30,6 +30,13 @@
   <h2>Total citations</h2>
   <div class="chart" id="total-chart"></div>
   <p class="cap" id="total-cap"></p>
+</div></section>
+
+<section class="band" id="monthly" style="padding-top:0"><div class="wrap">
+  <div class="eyebrow">Monthly</div>
+  <h2>New citations per month</h2>
+  <div class="chart" id="month-chart"></div>
+  <p class="cap" id="month-cap"></p>
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="wrap">
@@ -61,7 +68,7 @@
   <a href="https://github.com/WenkunHe/scholar-citations">Source on GitHub</a>
 </div></footer>
 
-<script src="app.js?v=be96ca9e32"></script>
+<script src="app.js?v=6ab41f7b12"></script>
 <script>
 fetch('data/site.json', { cache: 'no-cache' }).then((r) => r.json()).then((d) => {
   const $ = (id) => document.getElementById(id);
@@ -77,6 +84,9 @@ fetch('data/site.json', { cache: 'no-cache' }).then((r) => r.json()).then((d) =>
   $('total-cap').textContent = `Gold: recorded daily since ${fs}. Gray: reconstructed from the dates of citing papers.`;
   $('about-rec').textContent = `Scholar only shows citations per year, so the curve before ${fs} is reconstructed: for each paper, the dates of its citing works (arXiv first version, else OpenAlex publication date) are stretched to match the Scholar count on ${fs}. It is approximate.`;
 
+  barChart($('month-chart'), d.months, { label: 'New citations per month', partial: d.partial_month });
+  const best = d.months.reduce((a, b) => (b[1] > a[1] ? b : a), d.months[0]);
+  $('month-cap').textContent = `Citations gained in each calendar month. Best month: ${best[0]} (+${best[1]}).` + (d.partial_month ? ' The light bar is the current month so far.' : '');
   const COLORS = ['#D29B1C', '#2A78D6', '#D1495B', '#3F9B68', '#7B5EA7', '#E07B39', '#22A7C9', '#C05299', '#23272E', '#8C6D46',
     '#6BA539', '#4F5FD0', '#E35D6A', '#2E8A86', '#A97BD6', '#B5651D', '#5C6F2E', '#D96FA4', '#3C6E9E', '#9A3B3B'];
   const short = (t) => { const k = t.indexOf(':'); return k > 0 && k < 40 ? t.slice(0, k) : (t.length > 34 ? t.slice(0, 32) + '…' : t); };

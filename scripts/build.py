@@ -14,6 +14,17 @@ def main():
     prof = json.load(open(D('data', 'profile.json')))
     daily = json.load(open(D('data', 'daily.json')))
     rec = json.load(open(D('data', 'reconstructed.json')))
+    # Scholar sometimes re-keys a paper (e.g. after merging versions): move old ids onto the current id by title
+    key = lambda t: re.sub(r'\W', '', (t or '').lower())
+    known = {}
+    for f in ('seen_titles.json', 'titles.json'):
+        if os.path.exists(D('data', f)):
+            known.update({i: t for i, t in json.load(open(D('data', f))).items() if i not in known})
+    cur_by_title = {key(p['title']): p['id'] for p in prof['papers']}
+    alias = {i: cur_by_title[key(t)] for i, t in known.items() if key(t) in cur_by_title and cur_by_title[key(t)] != i}
+    rec = {alias.get(i, i): v for i, v in rec.items()}
+    for d in daily:
+        d['papers'] = {alias.get(i, i): v for i, v in d['papers'].items()}
     first, last = daily[0], daily[-1]
     start = min([d for ds in rec.values() for d in ds] + [first['date']])
     snap = {d['date']: d for d in daily}
@@ -35,12 +46,18 @@ def main():
     for k in range(len(total)):  # carry the last recorded total over days without a snapshot
         if total[k] is None:
             total[k] = total[k - 1]
+    # citations gained in each calendar month (difference of month-end totals)
+    months, prev = [], 0
+    for k, day in enumerate(dl):
+        if k == len(dl) - 1 or dl[k + 1][:7] != day[:7]:
+            months.append([day[:7], total[k] - prev]); prev = total[k]
     def ago(n):
         k = max(0, len(dl) - 1 - n)
         return total[-1] - total[k]
     meta = {p['id']: p for p in prof['papers']}
     tp = D('data', 'titles.json')  # proper-case titles from OpenAlex (Scholar lower-cases some)
     for i, t in (json.load(open(tp)) if os.path.exists(tp) else {}).items():
+        i = alias.get(i, i)
         if i in meta and re.sub(r'\W', '', t.lower()) == re.sub(r'\W', '', meta[i]['title'].lower()):
             meta[i]['title'] = t
     papers = []
@@ -52,7 +69,7 @@ def main():
     papers.sort(key=lambda p: -p['cites'])
     site = {'name': prof['name'], 'user': 'gvamdKkAAAAJ', 'updated': last['date'], 'first_snapshot': first['date'], 'start': start,
             'total': last['total'], 'h': last['h'], 'i10': last['i10'], 'd7': ago(7), 'd30': ago(30), 'years': prof['years'],
-            'series': [[dl[k], v] for k, v in enumerate(total)], 'papers': papers}
+            'months': months, 'partial_month': last['date'][8:] != '31' and last['date'][:7], 'series': [[dl[k], v] for k, v in enumerate(total)], 'papers': papers}
     json.dump(site, open(D('docs', 'data', 'site.json'), 'w'), separators=(',', ':'), ensure_ascii=False)
     v = hashlib.sha1(open(D('docs', 'app.js'), 'rb').read() + open(D('docs', 'style.css'), 'rb').read()).hexdigest()[:10]
     s = open(D('docs', 'index.html')).read()

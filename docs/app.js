@@ -125,3 +125,48 @@ function lineChart(box, series, opt = {}) {
   let w = box.clientWidth;
   new ResizeObserver(() => { if (box.clientWidth !== w) { w = box.clientWidth; draw(); } }).observe(box);
 }
+
+/* bars: [[label, value]]; opt.partial = label of an unfinished period (drawn lighter) */
+function barChart(box, bars, opt = {}) {
+  const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const nameOf = (ym) => MON[+ym.slice(5, 7) - 1] + ' ' + ym.slice(0, 4);
+  const draw = () => {
+    box.querySelectorAll('svg, .tip').forEach((n) => n.remove());
+    const W = box.clientWidth, H = opt.height || 260, m = { t: 18, r: 8, b: 26, l: 34 };
+    const vmax = Math.max(1, ...bars.map((b) => b[1]));
+    const ticks = niceTicks(0, vmax * 1.08, 4), top = Math.max(vmax * 1.08, ticks[ticks.length - 1] || 1);
+    const bw = (W - m.l - m.r) / bars.length, y = (v) => H - m.b - v / top * (H - m.t - m.b);
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': opt.label || 'Bar chart' }, box);
+    const grid = el('g', { class: 'grid' }, svg), axis = el('g', { class: 'axis' }, svg);
+    for (const v of ticks) {
+      el('line', { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v) }, grid);
+      el('text', { x: m.l - 8, y: y(v) + 4, 'text-anchor': 'end' }, axis).textContent = v;
+    }
+    const every = Math.ceil(bars.length / Math.max(2, Math.floor((W - m.l - m.r) / 46)));
+    const tip = document.createElement('div'); tip.className = 'tip'; box.appendChild(tip);
+    bars.forEach(([lab, v], i) => {
+      const x0 = m.l + i * bw, w = Math.max(1, bw * 0.72), xc = x0 + bw / 2;
+      const r = el('rect', { x: xc - w / 2, y: y(v), width: w, height: H - m.b - y(v), rx: Math.min(3, w / 3),
+        fill: lab === opt.partial ? 'var(--gold-soft)' : 'var(--gold)', stroke: lab === opt.partial ? 'var(--gold)' : 'none' }, svg);
+      if (v > 0 && bw >= 22) el('text', { x: xc, y: y(v) - 5, 'text-anchor': 'middle', class: 'bv' }, svg).textContent = v;
+      const mo = +lab.slice(5, 7);
+      if (i % every === 0 || mo === 1) el('text', { x: xc, y: H - 7, 'text-anchor': 'middle' }, axis).textContent = mo === 1 ? lab.slice(0, 4) : MON[mo - 1];
+      const hit = el('rect', { x: x0, y: m.t, width: bw, height: H - m.t - m.b, fill: 'transparent' }, svg);
+      hit.addEventListener('pointerenter', () => {
+        r.setAttribute('fill', lab === opt.partial ? 'var(--gold)' : 'var(--gold-ink)');
+        tip.innerHTML = '';
+        const a = document.createElement('div'); a.className = 'tn'; a.textContent = nameOf(lab) + (lab === opt.partial ? ' (so far)' : ''); tip.appendChild(a);
+        const b = document.createElement('div'); b.className = 'tv'; b.textContent = '+' + v; tip.appendChild(b);
+        tip.classList.add('on');
+        const s = box.clientWidth / W;
+        tip.style.left = Math.min(xc * s + 10, box.clientWidth - tip.offsetWidth) + 'px';
+        tip.style.top = Math.max(0, y(v) * s - 56) + 'px';
+      });
+      hit.addEventListener('pointerleave', () => { r.setAttribute('fill', lab === opt.partial ? 'var(--gold-soft)' : 'var(--gold)'); tip.classList.remove('on'); });
+    });
+    el('line', { x1: m.l, x2: W - m.r, y1: H - m.b, y2: H - m.b }, axis);
+  };
+  draw();
+  let w = box.clientWidth;
+  new ResizeObserver(() => { if (box.clientWidth !== w) { w = box.clientWidth; draw(); } }).observe(box);
+}

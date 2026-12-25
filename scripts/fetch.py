@@ -61,6 +61,11 @@ def main():
     meta = {k: p[k] for k in ('name', 'years')}
     meta['papers'] = [{k: x[k] for k in ('id', 'title', 'authors', 'venue', 'year')} for x in p['papers']]
     json.dump(meta, open(os.path.join(ROOT, 'data', 'profile.json'), 'w'), indent=1, ensure_ascii=False)
+    # remember every id -> title ever seen, so build.py can follow papers whose Scholar id changes
+    sp = os.path.join(ROOT, 'data', 'seen_titles.json')
+    seen = json.load(open(sp)) if os.path.exists(sp) else {}
+    seen.update({x['id']: x['title'] for x in p['papers']})
+    json.dump(seen, open(sp, 'w'), indent=1, ensure_ascii=False)
     print(today, 'total', p['total'], 'h', p['h'], 'i10', p['i10'], 'papers', len(p['papers']))
 
 
