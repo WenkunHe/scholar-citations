@@ -69,13 +69,6 @@
    "year": 2026
   },
   {
-   "id": "eQOLeE2rZwMC",
-   "title": "DC-Gen: Post-training Diffusion Acceleration with Deeply Compressed",
-   "authors": "W He, Y Gu, J Chen, J Wu, W Ge",
-   "venue": "Computer Vision–ECCV 2026: 19th European Conference, Malmö, Sweden …, 2026",
-   "year": 2026
-  },
-  {
    "id": "2osOgNQ5qMEC",
    "title": "JetViT: Efficient High-Resolution Vision Transformer with Post-Training Attention Search",
    "authors": "D Zou, Z Zhang, J Chen, W He, Q Peng, H Ye, Y Lu, H Yin, Y Wang, ...",
