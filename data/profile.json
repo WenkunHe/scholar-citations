@@ -2,7 +2,7 @@
  "name": "Wenkun He",
  "years": {
   "2025": 11,
-  "2026": 107
+  "2026": 109
  },
  "papers": [
   {
@@ -20,24 +20,24 @@
    "year": 2025
   },
   {
-   "id": "9yKSN-GCB0IC",
+   "id": "_FxGoFyzp5QC",
    "title": "Dc-videogen: Efficient video generation with deep compression video autoencoder",
    "authors": "J Chen*, W He*, Y Gu*, Y Zhao, J Yu, J Chen, D Zou, Y Lin, Z Zhang, M Li, ...",
    "venue": "arXiv preprint arXiv:2509.25182, 2025",
    "year": 2025
   },
   {
-   "id": "qjMakFHDy7sC",
-   "title": "DC-Gen: Post-Training Diffusion Acceleration with Deeply Compressed Latent Space",
-   "authors": "W He*, Y Gu*, J Chen*, J Wu, W Ge, D Zou, Y Lin, Z Zhang, H Xi, M Li, ...",
-   "venue": "Computer Vision–ECCV 2026: 19th European Conference, Malmö, Sweden …, 2026",
-   "year": 2026
-  },
-  {
    "id": "UeHWp8X0CEIC",
    "title": "Physis-Lang: Self-evolving language as a physical representation for video world model",
    "authors": "L Lu*, X Ma*, W He*, G Zhan*, Y Zhao, J Chen, M Xu, J Fan, W Ge, Y Gu, ...",
    "venue": "arXiv preprint arXiv:2609.40358, 2026",
+   "year": 2026
+  },
+  {
+   "id": "qjMakFHDy7sC",
+   "title": "DC-Gen: Post-Training Diffusion Acceleration with Deeply Compressed Latent Space",
+   "authors": "W He*, Y Gu*, J Chen*, J Wu, W Ge, D Zou, Y Lin, Z Zhang, H Xi, M Li, ...",
+   "venue": "Computer Vision–ECCV 2026: 19th European Conference, Malmö, Sweden …, 2026",
    "year": 2026
   },
   {
@@ -66,6 +66,13 @@
    "title": "Robota-RSI: Toward Unified Harness Pre-Training, Consolidation, and Post-Training for Robot-Use Agents",
    "authors": "Y Liu*, J Wang*, J Cao*, H Ge*, W He, Z Zhang, D Niu, Y Liu, B Li, Z Dong, ...",
    "venue": "arXiv preprint arXiv:2612.13193, 2026",
+   "year": 2026
+  },
+  {
+   "id": "eQOLeE2rZwMC",
+   "title": "DC-Gen: Post-training Diffusion Acceleration with Deeply Compressed",
+   "authors": "W He, Y Gu, J Chen, J Wu, W Ge",
+   "venue": "Computer Vision–ECCV 2026: 19th European Conference, Malmö, Sweden …, 2026",
    "year": 2026
   },
   {
