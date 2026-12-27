@@ -2,7 +2,7 @@
  "name": "Wenkun He",
  "years": {
   "2025": 11,
-  "2026": 111
+  "2026": 119
  },
  "papers": [
   {
@@ -39,6 +39,13 @@
    "authors": "W He*, Y Gu*, J Chen*, J Wu, W Ge, D Zou, Y Lin, Z Zhang, H Xi, M Li, ...",
    "venue": "Computer Vision–ECCV 2026: 19th European Conference, Malmö, Sweden …, 2026",
    "year": 2026
+  },
+  {
+   "id": "LkGwnXOMwfcC",
+   "title": "Dc-ae 1.5: Accelerating diffusion model convergence with structured latent space. In 2025 IEEE",
+   "authors": "J Chen, D Zou, W He, J Chen, E Xie, S Han, H Cai",
+   "venue": "CVF International Conference on Computer Vision (ICCV), 1-10, 2025",
+   "year": 2025
   },
   {
    "id": "zYLM7Y9cAGgC",
