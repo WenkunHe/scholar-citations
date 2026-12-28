@@ -2,7 +2,7 @@
  "name": "Wenkun He",
  "years": {
   "2025": 11,
-  "2026": 119
+  "2026": 121
  },
  "papers": [
   {
@@ -55,17 +55,17 @@
    "year": 2026
   },
   {
-   "id": "W7OEmFMy1HYC",
-   "title": "Narcissus: Any-Video, Any-Robot Real-to-Sim for Sim-to-Real Agent Evolution",
-   "authors": "J Cao, W He, S Huang, H Ge, Y Liu, J Wang, Y Liu, PY Chen, Z Dong, ...",
-   "venue": "arXiv preprint arXiv:2612.26114, 2026",
-   "year": 2026
-  },
-  {
    "id": "Y0pCki6q_DkC",
    "title": "Robota-RSI: Toward Unified Harness Pre-Training, Consolidation, and Post-Training for Robot-Use Agents",
    "authors": "Y Liu*, J Wang*, J Cao*, H Ge*, W He, Z Zhang, D Niu, Y Liu, B Li, Z Dong, ...",
    "venue": "arXiv preprint arXiv:2612.13193, 2026",
+   "year": 2026
+  },
+  {
+   "id": "W7OEmFMy1HYC",
+   "title": "Narcissus: Any-Video, Any-Robot Real-to-Sim for Sim-to-Real Agent Evolution",
+   "authors": "J Cao, W He, S Huang, H Ge, Y Liu, J Wang, Y Liu, PY Chen, Z Dong, ...",
+   "venue": "arXiv preprint arXiv:2612.26114, 2026",
    "year": 2026
   },
   {
