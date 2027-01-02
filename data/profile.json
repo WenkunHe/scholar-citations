@@ -2,7 +2,7 @@
  "name": "Wenkun He",
  "years": {
   "2025": 12,
-  "2026": 113
+  "2026": 121
  },
  "papers": [
   {
@@ -41,6 +41,13 @@
    "year": 2026
   },
   {
+   "id": "Y0pCki6q_DkC",
+   "title": "Robota-RSI: Toward Unified Harness Pre-Training, Consolidation, and Post-Training for Robot-Use Agents",
+   "authors": "Y Liu*, J Wang*, J Cao*, H Ge*, W He, Z Zhang, D Niu, Y Liu, B Li, Z Dong, ...",
+   "venue": "arXiv preprint arXiv:2612.13193, 2026",
+   "year": 2026
+  },
+  {
    "id": "zYLM7Y9cAGgC",
    "title": "Fantastic ML Discoveries and Where to Find Them: Expert-Verified Evaluation of Agents at the Frontier of ML Research",
    "authors": "B Lyu*, H Fu*, Z Li*, S Huang*, J Zhang*, F Wu*, W Cheng*, W He*, ...",
@@ -56,16 +63,16 @@
   },
   {
    "id": "W7OEmFMy1HYC",
-   "title": "Narcissus: Any-Video, Any-Robot Real-to-Sim for Sim-to-Real Agent Evolution",
+   "title": "Narcissus: Any-video, any-robot real-to-sim for sim-to-real agent evolution",
    "authors": "J Cao, W He, S Huang, H Ge, Y Liu, J Wang, Y Liu, PY Chen, Z Dong, ...",
    "venue": "arXiv preprint arXiv:2612.26114, 2026",
    "year": 2026
   },
   {
-   "id": "Y0pCki6q_DkC",
-   "title": "Robota-RSI: Toward Unified Harness Pre-Training, Consolidation, and Post-Training for Robot-Use Agents",
-   "authors": "Y Liu*, J Wang*, J Cao*, H Ge*, W He, Z Zhang, D Niu, Y Liu, B Li, Z Dong, ...",
-   "venue": "arXiv preprint arXiv:2612.13193, 2026",
+   "id": "UebtZRa9Y70C",
+   "title": "Robota-PD: Compressing Reasoning and Accelerating Training in Robot-Use Agents via Privileged Distillation",
+   "authors": "P Wu, Y Liu, J Wang, H Ge, Y Gu, J Cao, Y Liu, Z Zhang, W He, Y Wu, ...",
+   "venue": "arXiv preprint arXiv:2612.46308, 2026",
    "year": 2026
   },
   {
